@@ -1,0 +1,67 @@
+<div class="container mt-4">
+
+  <h3 class="text-success">Product Catalog</h3>
+
+  <form [formGroup]="form" (ngSubmit)="save()" class="row g-2 mb-3 dark-mode">
+    <div class="col-md-3"><input class="form-control" placeholder="Name" formControlName="productName"></div>
+    <div class="col-md-3"><input class="form-control" placeholder="Description" formControlName="description"></div>
+    <div class="col-md-3"><input class="form-control" placeholder="Category" formControlName="category"></div>
+    <div class="col-md-3"><input class="form-control" placeholder="Brand" formControlName="brand"></div>
+    <div class="col-md-2"><input type="number" class="form-control" placeholder="Price" formControlName="price"></div>
+    <div class="col-md-2"><input type="number" class="form-control" placeholder="Stock" formControlName="stock"></div>
+    <div class="col-md-2">
+      <select class="form-select" formControlName="category">
+        <option>Electronics</option>
+        <option>Clothing</option>
+        <option>Grocery</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-success w-100">Save</button>
+    </div>
+  </form>
+  <select class="form-select mb-2" [(ngModel)]="selectedCategory" (change)="filterCategory()">
+    <option value="">All</option>
+    <option>Electronics</option>
+    <option>Clothing</option>
+    <option>Grocery</option>
+  </select>
+
+  <button class="btn btn-outline-success mb-2" (click)="sortByPrice()">Sort by Price</button>
+  <button class="btn btn-dark mb-2 ms-2" (click)="toggleTheme()">Dark Mode</button>
+
+  
+  <table class="table table-bordered">
+    <thead class="table-success">
+      <tr>
+        <th>Name</th>
+        <th>Brand</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Availability</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tr *ngFor="let p of filteredProducts"
+        [class.table-warning]="p.stock < 5"
+        [class.table-danger]="p.availability === 'Out of Stock'">
+
+      <td>{{p.productName}}</td>
+      <td>{{p.brand}}</td>
+      <td>{{p.category}}</td>
+      <td>{{p.price}}</td>
+      <td>{{p.stock}}</td>
+      <td>{{p.availability}}</td>
+      <td>
+        <button class="btn btn-sm btn-primary" (click)="edit(p)">Edit</button>
+        <button class="btn btn-sm btn-danger" (click)="delete(p._id)">Delete</button>
+      </td>
+    </tr>
+  </table>
+</div> 
+
+
+ <router-outlet></router-outlet>
+
