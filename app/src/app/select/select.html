@@ -1,0 +1,6 @@
+<div [formGroup]="form" class="mb-2">
+  <label class="form-label">{{ label }}</label>
+  <select class="form-select" [formControlName]="controlName">
+    <option *ngFor="let opt of options" [value]="opt">{{ opt }}</option>
+  </select>
+</div>
